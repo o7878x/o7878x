@@ -2,8 +2,12 @@ name: Update README cards
 
 on:
   schedule:
-    - cron: "14 3 * * *" # Run at afternoon in China
+    - cron: "14 3 * * *" # 11:14 in China (UTC+8)
   workflow_dispatch:
+
+concurrency:
+  group: update-readme-cards
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -13,18 +17,18 @@ jobs:
       contents: write
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
       - name: Generate stats card
-        uses: stats-organization/github-readme-stats-action@v2
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true
+          options: username=${{ github.repository_owner }}&show_icons=true&hide=stars&hide_rank=true
           path: profile/metrics-stats.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Generate top languages card
-        uses: stats-organization/github-readme-stats-action@v2
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: top-langs
           options: username=${{ github.repository_owner }}&layout=compact&langs_count=6
@@ -32,25 +36,19 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Generate pin card
-        uses: stats-organization/github-readme-stats-action@v2
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: pin
-          options: username=stats-organization&repo=github-readme-stats
+          options: username=${{ github.repository_owner }}&repo=sliding-block-puzzle
           path: profile/metrics-pinned-repo.svg
           token: ${{ secrets.GITHUB_TOKEN }}
-      
-      - name: Generate snake game card
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            profile/metrics-snake.svg
-            profile/metrics-snake-dark.svg?palette=github-dark
 
       - name: Commit cards
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add profile/metrics-*.svg
-          git commit -m "Update README cards" || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Update README cards"
+          git pull --rebase origin main
           git push
