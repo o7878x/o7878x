@@ -1,21 +1,27 @@
 # Hi, I'm o7878x
 
-A senior front-end developer from China, based in Shenzhen.
-
-Github Pages Site: <https://o7878x.github.io/>
+A senior front-end developer based in Shenzhen, China.
 
 ## Interesting Sites
 
-- Sliding Block Puzzle In Flutter: <https://sliding-block-puzzle-o7878x.web.app/>
-- Cloudflare Github Pages: <https://o7878x-github-io.pages.dev>
+- [Sliding Block Puzzle](https://sliding-block-puzzle-o7878x.web.app/): a sliding-block puzzle game built with Flutter
+- [Personal Tech Blog](https://o7878x.github.io/): my GitHub Pages site
+- [Blog Mirror](https://o7878x-github-io.pages.dev): Cloudflare Pages mirror of the blog
+
+## Featured Project
+
+[![o7878x's pinned repository](./profile/metrics-pinned-repo.svg)](https://github.com/o7878x/sliding-block-puzzle)
 
 ## GitHub Contribution Details
 
-![o7878x's Snake Game](./profile/metrics-snake.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/metrics-snake-dark.svg" />
+  <img alt="o7878x's contribution graph" src="./profile/metrics-snake.svg" />
+</picture>
 
 ## Contact Details
 
-[![Github Pages](https://img.shields.io/badge/github%20pages-121013?style=for-the-badge&logo=github&logoColor=white)](https://o7878x.github.io)
+[![GitHub Pages](https://img.shields.io/badge/github%20pages-121013?style=for-the-badge&logo=github&logoColor=white)](https://o7878x.github.io)
 [![Outlook](https://img.shields.io/badge/Microsoft_Outlook-0078D4?style=for-the-badge&logo=microsoft-outlook&logoColor=white)](mailto:o8080x@outlook.com)
 [![Steam](https://img.shields.io/badge/steam-%23000000.svg?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/id/o7878x)
 
